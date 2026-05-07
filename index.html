@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Darius — Bike4Chai 2026 · Going back for 180 more</title>
+<meta name="description" content="Last year I crossed the 180-mile finish line and a kid told me he was alive because of this charity. So I'm going back. Help me raise funds for Chai Lifeline." />
+<meta name="theme-color" content="#071d49" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=JetBrains+Mono:wght@300;400;500&family=Inter+Tight:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy: #071d49;
+  --navy-deep: #040f29;
+  --bone: #f4f1ea;
+  --paper: #ebe5d6;
+  --ember: #e8743c;
+  --gold: #f5c451;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'Inter Tight', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--navy);
+  color: var(--bone);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* === TICKER NAV === */
+.nav-ticker {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: var(--ember);
+  color: var(--navy-deep);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 10px 0;
+  z-index: 50;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(0,0,0,0.15);
+}
+.ticker-track {
+  display: flex;
+  white-space: nowrap;
+  animation: scroll 45s linear infinite;
+  width: max-content;
+}
+.ticker-track span { padding: 0 2rem; }
+.ticker-track span::after { content: '✦'; margin-left: 4rem; opacity: 0.7; }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* === HERO === */
+.hero {
+  min-height: 100vh;
+  padding: 80px 5vw 60px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(ellipse at 15% 85%, rgba(232, 116, 60, 0.22) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 15%, rgba(245, 196, 81, 0.12) 0%, transparent 55%),
+    var(--navy);
+  overflow: hidden;
+}
+
+.hero-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.65);
+  padding-top: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.hero-meta span { display: flex; align-items: center; gap: 0.5rem; }
+.hero-meta .dot {
+  width: 6px; height: 6px;
+  background: var(--ember);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.hero-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(3rem, 11vw, 11rem);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: var(--bone);
+  margin: auto 0;
+  position: relative;
+  max-width: 14ch;
+}
+.hero-title .word {
+  display: block;
+  opacity: 0;
+  transform: translateY(40px);
+  animation: rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+.hero-title .word:nth-child(1) { animation-delay: 0.2s; }
+.hero-title .word:nth-child(2) { animation-delay: 0.4s; }
+.hero-title .word:nth-child(3) { animation-delay: 0.6s; }
+.hero-title em { font-style: italic; font-weight: 400; color: var(--ember); }
+.hero-title .number {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  color: var(--gold);
+}
+
+@keyframes rise { to { opacity: 1; transform: translateY(0); } }
+
+.hero-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: end;
+  padding-top: 3rem;
+}
+
+.hero-tagline {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  max-width: 44ch;
+  color: rgba(244, 241, 234, 0.85);
+  line-height: 1.5;
+  opacity: 0;
+  animation: rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 1s forwards;
+}
+.hero-tagline .signoff {
+  display: block;
+  margin-top: 1rem;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.hero-cta-wrap {
+  display: flex;
+  justify-content: flex-end;
+  opacity: 0;
+  animation: rise 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s forwards;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--ember);
+  color: var(--navy-deep);
+  padding: 1.25rem 2rem;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--bone);
+  transform: translateX(-101%);
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.cta:hover::before { transform: translateX(0); }
+.cta span, .cta svg { position: relative; z-index: 1; transition: color 0.4s; }
+.cta svg { width: 18px; height: 18px; transition: transform 0.4s; }
+.cta:hover svg { transform: translateX(4px); }
+
+.hero-watermark {
+  position: absolute;
+  right: -3vw;
+  top: 18%;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(20rem, 50vw, 65rem);
+  line-height: 0.8;
+  color: var(--ember);
+  opacity: 0.05;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.05em;
+}
+
+/* === THE QUOTE — emotional centerpiece === */
+.quote-section {
+  background: var(--bone);
+  color: var(--navy);
+  padding: 8rem 5vw;
+  position: relative;
+  border-top: 1px solid var(--ember);
+  border-bottom: 1px solid var(--ember);
+  overflow: hidden;
+}
+.quote-section::before {
+  content: '"';
+  position: absolute;
+  top: -4rem;
+  left: 3vw;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(20rem, 35vw, 40rem);
+  line-height: 1;
+  color: var(--ember);
+  opacity: 0.08;
+  pointer-events: none;
+  user-select: none;
+}
+.quote-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+.quote-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.quote-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--ember);
+}
+.quote-text {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2.25rem, 6vw, 5.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--navy);
+  max-width: 18ch;
+}
+.quote-text .accent {
+  color: var(--ember);
+  font-style: italic;
+}
+.quote-attribution {
+  margin-top: 3rem;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(7, 29, 73, 0.6);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.quote-attribution::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: rgba(7, 29, 73, 0.4);
+}
+
+/* === MARQUEE === */
+.marquee {
+  background: var(--navy-deep);
+  color: var(--bone);
+  padding: 1.5rem 0;
+  overflow: hidden;
+}
+.marquee-track {
+  display: flex;
+  white-space: nowrap;
+  animation: scroll 35s linear infinite;
+  width: max-content;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+}
+.marquee-track span { padding: 0 1.5rem; display: inline-flex; align-items: center; }
+.marquee-track svg {
+  width: 1.5em; height: 1.5em;
+  margin: 0 0.5rem;
+  color: var(--ember);
+}
+
+/* === DARIUS'S STORY === */
+.darius-story {
+  background: var(--navy);
+  padding: 9rem 5vw;
+  position: relative;
+}
+.darius-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.darius-side {
+  position: sticky;
+  top: 80px;
+}
+.darius-photo {
+  aspect-ratio: 4 / 5;
+  background: var(--navy-deep);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+.darius-photo-placeholder {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.35);
+  text-align: center;
+  padding: 1rem;
+  line-height: 1.6;
+}
+.darius-name {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: var(--gold);
+  letter-spacing: -0.01em;
+}
+.darius-credentials {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.5);
+  margin-top: 0.5rem;
+}
+
+.darius-text { }
+.darius-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.darius-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--ember);
+}
+.darius-prose {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--bone);
+}
+.darius-prose p { margin-bottom: 1.5rem; }
+.darius-prose p:last-child { margin-bottom: 0; }
+.darius-prose em { font-style: italic; color: var(--gold); }
+.darius-prose strong {
+  font-weight: 600;
+  color: var(--ember);
+  font-style: normal;
+}
+
+/* === CONVICTION === */
+.conviction {
+  background: var(--navy-deep);
+  padding: 8rem 5vw;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.conviction::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 50%, rgba(245, 196, 81, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 70% 50%, rgba(232, 116, 60, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+.conviction-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.conviction-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 2.5rem;
+}
+.conviction-text {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--bone);
+}
+.conviction-text em {
+  font-style: italic;
+  color: var(--gold);
+}
+.conviction-attribution {
+  margin-top: 3rem;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.5);
+}
+
+/* === STATS === */
+.stats {
+  background: var(--paper);
+  color: var(--navy);
+  padding: 8rem 5vw;
+  position: relative;
+}
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--navy);
+  border: 1px solid var(--navy);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.stat {
+  background: var(--paper);
+  padding: 3.5rem 2rem;
+  text-align: left;
+  position: relative;
+  transition: background 0.4s ease;
+}
+.stat:hover { background: var(--bone); }
+.stat-number {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(3.5rem, 7vw, 7rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ember);
+  display: block;
+}
+.stat-number sub {
+  font-size: 0.3em;
+  font-family: var(--mono);
+  color: var(--navy);
+  vertical-align: super;
+  margin-left: 0.25rem;
+  letter-spacing: 0.1em;
+  font-weight: 500;
+}
+.stat-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 1.25rem;
+  display: block;
+  color: var(--navy);
+}
+.stat-detail {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.95rem;
+  margin-top: 0.75rem;
+  color: rgba(7, 29, 73, 0.75);
+  max-width: 30ch;
+  line-height: 1.45;
+}
+
+/* === PROGRAMS === */
+.programs {
+  background: var(--bone);
+  color: var(--navy);
+  padding: 8rem 5vw;
+  position: relative;
+}
+.programs-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 5rem;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+.programs-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  max-width: 18ch;
+}
+.programs-title em { font-style: italic; color: var(--ember); }
+.programs-subtitle {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  max-width: 30ch;
+  text-align: right;
+  line-height: 1.8;
+  color: rgba(7, 29, 73, 0.7);
+}
+
+.program-list { border-top: 1px solid var(--navy); }
+.program {
+  display: grid;
+  grid-template-columns: 80px 1.2fr 2fr auto;
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem 1rem;
+  border-bottom: 1px solid var(--navy);
+  cursor: default;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+}
+.program:hover {
+  background: var(--ember);
+  color: var(--bone);
+  padding-left: 2rem;
+}
+.program:hover .program-num,
+.program:hover .program-arrow { color: var(--bone); }
+.program-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--ember);
+  transition: color 0.4s;
+}
+.program-name {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 2vw, 1.75rem);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.program-name em { font-style: italic; }
+.program-desc {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  opacity: 0.85;
+}
+.program-arrow { color: var(--ember); transition: all 0.4s; }
+.program:hover .program-arrow { transform: translateX(8px); }
+
+/* === TIERS === */
+.tiers {
+  background: var(--navy-deep);
+  padding: 8rem 5vw;
+  position: relative;
+}
+.tiers-header {
+  text-align: center;
+  margin-bottom: 4rem;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.tiers-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 1.5rem;
+}
+.tiers-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+.tiers-title em { font-style: italic; color: var(--gold); }
+.tiers-sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.1rem;
+  color: rgba(244, 241, 234, 0.75);
+  line-height: 1.5;
+}
+.tier-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.tier {
+  background: var(--navy);
+  border: 1px solid rgba(244, 241, 234, 0.1);
+  padding: 2rem 1.5rem;
+  border-radius: 4px;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  text-decoration: none;
+  color: var(--bone);
+  display: block;
+}
+.tier:hover {
+  background: var(--ember);
+  border-color: var(--ember);
+  transform: translateY(-4px);
+}
+.tier:hover .tier-amount,
+.tier:hover .tier-impact { color: var(--navy-deep); }
+.tier-amount {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  line-height: 1;
+  color: var(--gold);
+  letter-spacing: -0.02em;
+  transition: color 0.4s;
+}
+.tier-impact {
+  margin-top: 1rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: rgba(244, 241, 234, 0.85);
+  transition: color 0.4s;
+}
+.tiers-fineprint {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.4);
+}
+
+/* === DONATE === */
+.donate {
+  background: var(--navy);
+  padding: 11rem 5vw;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.donate::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80vmax;
+  height: 80vmax;
+  background: radial-gradient(circle, rgba(232, 116, 60, 0.18) 0%, transparent 60%);
+  pointer-events: none;
+}
+.donate-inner { position: relative; z-index: 1; }
+.donate-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 2rem;
+}
+.donate-headline {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-style: italic;
+  font-size: clamp(2rem, 5vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  max-width: 22ch;
+  margin: 0 auto 3rem;
+}
+.donate-headline strong {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--gold);
+}
+.donate-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  background: var(--bone);
+  color: var(--navy-deep);
+  padding: 1.75rem 3rem;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+.donate-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--ember);
+  transform: translateY(101%);
+  transition: transform 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.donate-cta:hover::before { transform: translateY(0); }
+.donate-cta:hover { color: var(--navy-deep); }
+.donate-cta span, .donate-cta svg { position: relative; z-index: 1; }
+.donate-cta svg { width: 20px; height: 20px; transition: transform 0.4s; }
+.donate-cta:hover svg { transform: translate(4px, -4px); }
+
+.donate-fineprint {
+  margin-top: 2.5rem;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(244, 241, 234, 0.5);
+}
+
+/* === SHARE === */
+.share {
+  background: var(--paper);
+  color: var(--navy);
+  padding: 4rem 5vw;
+  text-align: center;
+  border-top: 1px solid var(--navy);
+  border-bottom: 1px solid var(--navy);
+}
+.share-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+.share-link-wrap {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  border: 1px solid var(--navy);
+  border-radius: 999px;
+  overflow: hidden;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.share-link {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--navy);
+  padding: 1rem 1.5rem;
+  background: transparent;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+.share-actions {
+  display: flex;
+  border-left: 1px solid var(--navy);
+}
+.share-btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--navy);
+  background: transparent;
+  border: none;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+  transition: background 0.2s;
+  border-right: 1px solid var(--navy);
+}
+.share-btn:last-child { border-right: none; }
+.share-btn:hover {
+  background: var(--ember);
+  color: var(--bone);
+}
+.share-btn svg { width: 14px; height: 14px; }
+.share-btn.copied { background: var(--navy); color: var(--bone); }
+
+/* === SIGN-OFF === */
+.signoff-section {
+  background: var(--navy);
+  padding: 5rem 5vw;
+  text-align: center;
+  border-top: 1px solid rgba(244, 241, 234, 0.08);
+}
+.signoff-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.55;
+  max-width: 58ch;
+  margin: 0 auto 2rem;
+  color: rgba(244, 241, 234, 0.85);
+}
+.signoff-name {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  color: var(--gold);
+  letter-spacing: -0.02em;
+}
+
+/* === FOOTER === */
+.footer {
+  background: var(--navy-deep);
+  color: rgba(244, 241, 234, 0.6);
+  padding: 4rem 5vw 2rem;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid rgba(244, 241, 234, 0.1);
+}
+.footer-bottom {
+  padding-top: 2rem;
+  text-align: center;
+  font-size: 10px;
+  opacity: 0.5;
+  line-height: 1.7;
+}
+.footer-mark {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 14px;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--ember);
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 900px) {
+  .hero { padding-top: 70px; }
+  .hero-bottom { grid-template-columns: 1fr; gap: 2rem; }
+  .hero-cta-wrap { justify-content: flex-start; }
+  .hero-watermark { font-size: 70vw; right: -10vw; top: 30%; }
+  .hero-meta { font-size: 10px; gap: 0.5rem; }
+  .stats-grid { grid-template-columns: 1fr; }
+  .darius-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .darius-side { position: static; }
+  .darius-photo { max-width: 240px; margin: 0 auto 1.5rem; aspect-ratio: 1 / 1; }
+  .darius-name, .darius-credentials { text-align: center; }
+  .programs-header { flex-direction: column; align-items: flex-start; }
+  .programs-subtitle { text-align: left; }
+  .program {
+    grid-template-columns: 40px 1fr;
+    gap: 1rem;
+  }
+  .program-desc { grid-column: 1 / -1; padding-left: 56px; }
+  .program-arrow { display: none; }
+  .tier-grid { grid-template-columns: repeat(2, 1fr); }
+  .share-link-wrap { flex-direction: column; }
+  .share-actions { border-left: none; border-top: 1px solid var(--navy); width: 100%; }
+  .share-btn { flex: 1; justify-content: center; }
+}
+@media (max-width: 500px) {
+  .hero-title { font-size: clamp(2.5rem, 13vw, 5rem); max-width: 100%; }
+  .quote-text { font-size: clamp(1.75rem, 9vw, 3rem); max-width: 100%; }
+  .conviction-text { font-size: clamp(1.4rem, 6vw, 2rem); }
+  .tier-grid { grid-template-columns: 1fr; }
+  .donate { padding: 7rem 5vw; }
+  .quote-section, .darius-story { padding: 6rem 5vw; }
+  .programs, .tiers, .stats, .conviction { padding: 5rem 5vw; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav-ticker" aria-label="Event status">
+  <div class="ticker-track">
+    <span>Bike4Chai 2026</span><span>July 29-30 · The Poconos</span><span>180 Miles · Two Days</span><span>For Chai Lifeline</span><span>The World's Greatest Finish Line</span>
+    <span>Bike4Chai 2026</span><span>July 29-30 · The Poconos</span><span>180 Miles · Two Days</span><span>For Chai Lifeline</span><span>The World's Greatest Finish Line</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-watermark" aria-hidden="true">180</div>
+
+  <div class="hero-meta">
+    <span><span class="dot"></span>Darius / Bike4Chai 2026</span>
+    <span>July 29-30 · The Poconos</span>
+    <span>Two-Time Finisher · Going Back</span>
+  </div>
+
+  <h1 class="hero-title">
+    <span class="word">Going back</span>
+    <span class="word">for <span class="number">180</span></span>
+    <span class="word"><em>more miles.</em></span>
+  </h1>
+
+  <div class="hero-bottom">
+    <p class="hero-tagline">
+      I crossed this finish line last year and a kid told me — to my face — that he was alive because of this charity. So I'm doing it again. Two days, 180 miles up Mt. Pocono, raising funds for Chai Lifeline.
+      <span class="signoff">— Darius</span>
+    </p>
+    <div class="hero-cta-wrap">
+      <a href="https://www.bike4chai.com/darius" class="cta" target="_blank" rel="noopener">
+        <span>Donate to my ride</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- THE QUOTE — emotional centerpiece -->
+<section class="quote-section">
+  <div class="quote-inner">
+    <p class="quote-eyebrow">What a kid told me at the finish line</p>
+    <blockquote class="quote-text">
+      I'm <span class="accent">living today</span> because of this charity.
+    </blockquote>
+    <p class="quote-attribution">A camper at Camp Simcha · After the 2024 ride</p>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Camp Simcha</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+    <span>Caseworkers</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+    <span>Medical Rides</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+    <span>Hospital Meals</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+    <span>Crisis Counseling</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+    <span>i-Shine Afterschool</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+    <span>Camp Simcha</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+    <span>Caseworkers</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+    <span>Medical Rides</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+    <span>Hospital Meals</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+    <span>Crisis Counseling</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+    <span>i-Shine Afterschool</span>
+    <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="3"/></svg>
+  </div>
+</div>
+
+<!-- DARIUS'S STORY -->
+<section class="darius-story">
+  <div class="darius-inner">
+    <div class="darius-side">
+      <div class="darius-photo">
+        <!-- TO ADD A PHOTO: replace the placeholder div below with:
+             <img src="darius.jpg" alt="Darius" style="width:100%;height:100%;object-fit:cover;" />  -->
+        <div class="darius-photo-placeholder">
+          Optional photo<br/>of Darius<br/>(see notes in HTML)
+        </div>
+      </div>
+      <p class="darius-name">Darius</p>
+      <p class="darius-credentials">Two-Time Bike4Chai Finisher</p>
+    </div>
+
+    <div class="darius-text">
+      <p class="darius-eyebrow">In my own words</p>
+      <div class="darius-prose">
+        <p>I was challenged to help save children's lives while cycling a distance I'd never done before. I took the challenge. The experience was <em>life-changing</em>.</p>
+
+        <p>Last year, 850 of us climbed Mt. Pocono — 180 miles over two days, 4,000 feet of elevation, much of it in pouring rain. The finish line is at <strong>Camp Simcha</strong>, where the kids we ride for are waiting. They cheer you in.</p>
+
+        <p>That's where it happened. A kid I'd never met, smiling at me, told me in his own words that he's <em>living today</em> because of this charity. You don't forget that. You can't.</p>
+
+        <p>So I'm going back. Same route, same climb, same finish line — and the same kids waiting. If you can help me raise more this year than last, I'd be grateful.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONVICTION -->
+<section class="conviction">
+  <div class="conviction-inner">
+    <p class="conviction-eyebrow">— Why this matters —</p>
+    <p class="conviction-text">
+      If we can't <em>protect our children</em> of the world, then what good outcomes do we expect from our next generation?
+    </p>
+    <p class="conviction-attribution">— Darius</p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="stats-grid">
+    <div class="stat">
+      <span class="stat-number">35K<sub>+</sub></span>
+      <span class="stat-label">Patients Supported</span>
+      <p class="stat-detail">Mostly children — facing cancer, congenital disease, and serious injury — supported by Chai Lifeline every day.</p>
+    </div>
+    <div class="stat">
+      <span class="stat-number">$13M</span>
+      <span class="stat-label">Raised in 2024</span>
+      <p class="stat-detail">Bike4Chai is the largest charity cycling event in America. The 2026 ride is hoping to top it.</p>
+    </div>
+    <div class="stat">
+      <span class="stat-number">4<sub>k ft</sub></span>
+      <span class="stat-label">Of Climbing</span>
+      <p class="stat-detail">Day two alone is 85 miles and 4,000 feet of elevation. The legs will know.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs">
+  <div class="programs-header">
+    <h2 class="programs-title">Where the <em>money</em> goes.</h2>
+    <p class="programs-subtitle">The programs your donation funds — direct to families, no detours.</p>
+  </div>
+
+  <div class="program-list">
+    <div class="program">
+      <span class="program-num">01</span>
+      <span class="program-name"><em>Camp</em> Simcha</span>
+      <p class="program-desc">A free summer camp for children with cancer and serious illness. Two weeks of being a kid again. The finish line of this ride.</p>
+      <span class="program-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round"/></svg>
+      </span>
+    </div>
+    <div class="program">
+      <span class="program-num">02</span>
+      <span class="program-name"><em>Caseworker</em> Support</span>
+      <p class="program-desc">Trained professionals who help families navigate diagnoses, insurance, treatment plans, and the day-to-day chaos of serious illness.</p>
+      <span class="program-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round"/></svg>
+      </span>
+    </div>
+    <div class="program">
+      <span class="program-num">03</span>
+      <span class="program-name">Medical <em>Rides</em></span>
+      <p class="program-desc">Transportation to hospitals and treatments, so families can focus on their child instead of logistics they can't afford.</p>
+      <span class="program-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round"/></svg>
+      </span>
+    </div>
+    <div class="program">
+      <span class="program-num">04</span>
+      <span class="program-name"><em>Hospital</em> Meals</span>
+      <p class="program-desc">Hot meals delivered to families during long hospital stays. Small thing. Makes a long day survivable.</p>
+      <span class="program-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round"/></svg>
+      </span>
+    </div>
+    <div class="program">
+      <span class="program-num">05</span>
+      <span class="program-name"><em>i-Shine</em> Afterschool</span>
+      <p class="program-desc">A weekly program for the siblings of seriously ill kids — children who often get overlooked while the family is in crisis mode.</p>
+      <span class="program-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round"/></svg>
+      </span>
+    </div>
+    <div class="program">
+      <span class="program-num">06</span>
+      <span class="program-name"><em>Crisis</em> &amp; Counseling</span>
+      <p class="program-desc">Mental health support for kids, parents, and siblings — including bereavement programs for families navigating loss.</p>
+      <span class="program-arrow">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7" stroke-linecap="round"/></svg>
+      </span>
+    </div>
+  </div>
+</section>
+
+<!-- TIERS -->
+<section class="tiers">
+  <div class="tiers-header">
+    <p class="tiers-eyebrow">— Suggested amounts —</p>
+    <h2 class="tiers-title">Pick a number that <em>feels right</em>.</h2>
+    <p class="tiers-sub">Every donation helps fund Chai Lifeline's programs. Here are some ideas.</p>
+  </div>
+
+  <div class="tier-grid">
+    <a href="https://www.bike4chai.com/darius" class="tier" target="_blank" rel="noopener">
+      <div class="tier-amount">$36</div>
+      <p class="tier-impact">A symbolic "double chai" — small but meaningful.</p>
+    </a>
+    <a href="https://www.bike4chai.com/darius" class="tier" target="_blank" rel="noopener">
+      <div class="tier-amount">$180</div>
+      <p class="tier-impact">A dollar for every mile I ride. My personal favourite.</p>
+    </a>
+    <a href="https://www.bike4chai.com/darius" class="tier" target="_blank" rel="noopener">
+      <div class="tier-amount">$360</div>
+      <p class="tier-impact">A meaningful contribution toward family services and medical support.</p>
+    </a>
+    <a href="https://www.bike4chai.com/darius" class="tier" target="_blank" rel="noopener">
+      <div class="tier-amount">$1,800</div>
+      <p class="tier-impact">A significant gift — the kind that helps fund camp programming.</p>
+    </a>
+  </div>
+  <p class="tiers-fineprint">All amounts are tax-deductible · 100% goes to Chai Lifeline</p>
+</section>
+
+<!-- DONATE -->
+<section class="donate" id="donate">
+  <div class="donate-inner">
+    <p class="donate-eyebrow">— The ask —</p>
+    <h2 class="donate-headline">
+      I'll do the <strong>180 miles</strong>. Whatever you can give, the kids will feel it.
+    </h2>
+    <a href="https://www.bike4chai.com/darius" class="donate-cta" target="_blank" rel="noopener">
+      <span>Donate to my page</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M7 17L17 7M17 7H8M17 7V16" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+    <p class="donate-fineprint">Tax-Deductible · Secure · Direct to Chai Lifeline</p>
+  </div>
+</section>
+
+<!-- SHARE -->
+<section class="share">
+  <p class="share-label">Or pass it on — share this link with someone</p>
+  <div class="share-link-wrap">
+    <span class="share-link" id="shareUrl">bike4chai.com/darius</span>
+    <div class="share-actions">
+      <button class="share-btn" id="copyBtn" aria-label="Copy link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span id="copyLabel">Copy</span>
+      </button>
+      <a class="share-btn" href="https://wa.me/?text=Supporting%20my%20friend%20Darius%20on%20his%20Bike4Chai%20ride%20for%20Chai%20Lifeline%20%E2%80%94%20take%20a%20look%3A%20https%3A%2F%2Fwww.bike4chai.com%2Fdarius" target="_blank" rel="noopener" aria-label="Share on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.6.1-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.4-1.5-.9-.8-1.5-1.8-1.6-2.1-.2-.3 0-.4.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.2-.5.1-.2 0-.4 0-.5 0-.1-.6-1.5-.8-2.1-.2-.5-.4-.5-.6-.5h-.5c-.2 0-.5.1-.7.4-.2.3-.9.9-.9 2.2 0 1.3.9 2.6 1.1 2.7.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.5 1.3 4.9L2 22l5.3-1.4c1.4.7 2.9 1.1 4.7 1.1 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        <span>WhatsApp</span>
+      </a>
+      <a class="share-btn" href="mailto:?subject=Supporting%20Darius%27s%20Bike4Chai%20ride&body=My%20friend%20Darius%20is%20riding%20180%20miles%20for%20Chai%20Lifeline%20%E2%80%94%20take%20a%20look%3A%20https%3A%2F%2Fwww.bike4chai.com%2Fdarius" aria-label="Share via Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        <span>Email</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- SIGN-OFF -->
+<section class="signoff-section">
+  <p class="signoff-text">
+    Thanks for reading this far. Whether you donate $18 or $1,800, or just forward this on to one other person — it makes a difference. And if you want to ride next year, message me.
+  </p>
+  <div class="signoff-name">— Darius</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div>
+      Bike4Chai 2026<br/>
+      July 29-30 · The Poconos<br/>
+      <span class="footer-mark">The World's Greatest Finish Line</span>
+    </div>
+    <div style="text-align:right;">
+      Chai Lifeline · 501(c)(3)<br/>
+      90 N County Line Rd, Jackson NJ<br/>
+      Tax ID: 11-2940331
+    </div>
+  </div>
+  <div class="footer-bottom">
+    Independently made in support of Darius's ride.<br/>
+    Stats and program details adapted from Chai Lifeline and bike4chai.com.
+  </div>
+</footer>
+
+<script>
+  const copyBtn = document.getElementById('copyBtn');
+  const copyLabel = document.getElementById('copyLabel');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('https://www.bike4chai.com/darius');
+      copyBtn.classList.add('copied');
+      copyLabel.textContent = 'Copied';
+      setTimeout(() => {
+        copyBtn.classList.remove('copied');
+        copyLabel.textContent = 'Copy';
+      }, 2000);
+    } catch (e) {
+      copyLabel.textContent = 'Error';
+    }
+  });
+</script>
+
+</body>
+</html>
